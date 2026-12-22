@@ -1,0 +1,12 @@
+{
+  "alert_id": "b93e2f51-7d84-4ca2-8f36-4e8a9b2c6157",
+  "schema_version": "1.0",
+  "alert_source": "Azure Monitor",
+  "alert_type": "database_issue",
+  "service_name": "payment-api",
+  "environment": "production",
+  "severity": "high",
+  "description": "The payment API is experiencing repeated database connection timeouts, preventing some requests from completing successfully.",
+  "observed_at": "2026-12-23T09:30:00Z",
+  "correlation_id": "payment-api-database-003"
+}

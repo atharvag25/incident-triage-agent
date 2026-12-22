@@ -1,0 +1,12 @@
+{
+  "alert_id": "a82d1f40-6c73-4b91-9e25-3d7f8a1c5046",
+  "schema_version": "1.0",
+  "alert_source": "Azure DevOps",
+  "alert_type": "deployment_failed",
+  "service_name": "payment-api",
+  "environment": "staging",
+  "severity": "medium",
+  "description": "The latest payment-api deployment failed. The application remains on its previously deployed version.",
+  "observed_at": "2026-12-23T09:00:00Z",
+  "correlation_id": "payment-api-deployment-002"
+}

@@ -1,0 +1,12 @@
+{
+  "alert_id": "d15a4b73-9f26-4ec8-8b51-6a0c1d4e8379",
+  "schema_version": "1.0",
+  "alert_source": "Azure Monitor",
+  "alert_type": "service_unavailable",
+  "service_name": "authentication-api",
+  "environment": "production",
+  "severity": "critical",
+  "description": "The authentication API health check is failing. Users are unable to authenticate and access protected application services.",
+  "observed_at": "2026-12-23T10:30:00Z",
+  "correlation_id": "authentication-api-outage-005"
+}

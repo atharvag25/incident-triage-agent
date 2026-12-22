@@ -1,0 +1,19 @@
+{
+  "alert_id": "7f3c2b10-8d41-4e62-a9b5-1c6d8e0f1234",
+  "schema_version": "1.0",
+  "alert_source": "Azure Monitor",
+  "alert_type": "cpu_high",
+  "service_name": "payment-api",
+  "environment": "production",
+  "resource_id": "/subscriptions/example/resourceGroups/prod/providers/Microsoft.Compute/virtualMachines/vm-01",
+  "severity": "critical",
+  "description": "CPU utilization reached 96%, exceeding the configured threshold of 85%.",
+  "observed_at": "2026-12-22T18:30:00Z",
+  "metric": {
+    "name": "cpu_utilization",
+    "observed_value": 96,
+    "threshold": 85,
+    "unit": "percent"
+  },
+  "correlation_id": "payment-api-incident-001"
+}

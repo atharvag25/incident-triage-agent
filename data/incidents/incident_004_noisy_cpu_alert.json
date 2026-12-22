@@ -1,0 +1,18 @@
+{
+  "alert_id": "c04f3a62-8e95-4db3-9a47-5f9b0c3d7268",
+  "schema_version": "1.0",
+  "alert_source": "Azure Monitor",
+  "alert_type": "cpu_high",
+  "service_name": "notification-api",
+  "environment": "production",
+  "severity": "low",
+  "description": "A brief CPU utilization spike reached 87%, exceeding the configured threshold of 85%. CPU utilization returned to normal shortly afterward, with no observed service degradation.",
+  "observed_at": "2026-12-23T10:00:00Z",
+  "metric": {
+    "name": "cpu_utilization",
+    "observed_value": 87,
+    "threshold": 85,
+    "unit": "percent"
+  },
+  "correlation_id": "notification-api-cpu-004"
+}
