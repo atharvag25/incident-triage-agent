@@ -1,0 +1,68 @@
+[
+  {
+    "alert_id": "3feebda9-bc1e-5bcc-b90d-d98e251a9a83",
+    "schema_version": "1.0",
+    "alert_source": "Azure Monitor",
+    "alert_type": "cpu_high",
+    "service_name": "payment-api",
+    "environment": "production",
+    "resource_id": null,
+    "severity": "critical",
+    "description": "CPU utilization reached 91%.",
+    "observed_at": "2026-12-23T18:30:00Z",
+    "metric": {
+      "name": "cpu_utilization",
+      "observed_value": 91,
+      "threshold": 85,
+      "unit": "percent"
+    },
+    "correlation_id": null
+  },
+  {
+    "alert_id": "d6eb548e-b7a2-5f61-b503-db01ca2337e7",
+    "schema_version": "1.0",
+    "alert_source": "Azure Monitor",
+    "alert_type": "deployment_failed",
+    "service_name": "payment-api",
+    "environment": "staging",
+    "resource_id": null,
+    "severity": "medium",
+    "description": "Deployment failed during application startup.",
+    "observed_at": "2026-12-23T18:30:00Z",
+    "metric": null,
+    "correlation_id": null
+  },
+  {
+    "alert_id": "eb0b35be-6382-51ef-ba92-37d7c201c658",
+    "schema_version": "1.0",
+    "alert_source": "Azure Monitor",
+    "alert_type": "database_issue",
+    "service_name": "payment-api",
+    "environment": "production",
+    "resource_id": null,
+    "severity": "high",
+    "description": "Database connection requests are timing out.",
+    "observed_at": "2026-12-23T18:30:00Z",
+    "metric": null,
+    "correlation_id": null
+  },
+  {
+    "alert_id": "0890572a-d9c4-5ac0-aab7-985f957c6028",
+    "schema_version": "1.0",
+    "alert_source": "Azure Monitor",
+    "alert_type": "cpu_high",
+    "service_name": "notification-api",
+    "environment": "production",
+    "resource_id": null,
+    "severity": "low",
+    "description": "Brief CPU spike detected without service degradation.",
+    "observed_at": "2026-12-23T18:30:00Z",
+    "metric": {
+      "name": "cpu_utilization",
+      "observed_value": 87,
+      "threshold": 85,
+      "unit": "percent"
+    },
+    "correlation_id": null
+  }
+]
