@@ -1,0 +1,130 @@
+{
+  "dataset": "data\\evaluation\\incidents.json",
+  "total_cases": 12,
+  "diagnosis_exact_match": {
+    "correct": 12,
+    "total": 12,
+    "accuracy": 1.0
+  },
+  "noisy_alert_suppression": {
+    "suppressed": 0,
+    "noisy_cases": 1,
+    "rate": 0.0
+  },
+  "severity": {
+    "status": "not_scored",
+    "reason": "Classifier preserves source severity; it does not independently predict severity.",
+    "source_severity_copied_cases": 12
+  },
+  "root_cause_top_3": "not_measured",
+  "per_case_results": [
+    {
+      "case_id": "cpu-production-critical",
+      "expected_cause": "resource_saturation",
+      "predicted_cause": "resource_saturation",
+      "cause_match": true,
+      "is_noisy": false,
+      "suppressed": false,
+      "severity_source": "critical"
+    },
+    {
+      "case_id": "cpu-noisy-low",
+      "expected_cause": "transient_cpu_spike",
+      "predicted_cause": "transient_cpu_spike",
+      "cause_match": true,
+      "is_noisy": true,
+      "suppressed": false,
+      "severity_source": "low"
+    },
+    {
+      "case_id": "memory-high",
+      "expected_cause": "memory_pressure",
+      "predicted_cause": "memory_pressure",
+      "cause_match": true,
+      "is_noisy": false,
+      "suppressed": false,
+      "severity_source": "high"
+    },
+    {
+      "case_id": "disk-high",
+      "expected_cause": "disk_capacity_pressure",
+      "predicted_cause": "disk_capacity_pressure",
+      "cause_match": true,
+      "is_noisy": false,
+      "suppressed": false,
+      "severity_source": "high"
+    },
+    {
+      "case_id": "latency-high",
+      "expected_cause": "request_latency",
+      "predicted_cause": "request_latency",
+      "cause_match": true,
+      "is_noisy": false,
+      "suppressed": false,
+      "severity_source": "high"
+    },
+    {
+      "case_id": "error-rate-high",
+      "expected_cause": "elevated_error_rate",
+      "predicted_cause": "elevated_error_rate",
+      "cause_match": true,
+      "is_noisy": false,
+      "suppressed": false,
+      "severity_source": "critical"
+    },
+    {
+      "case_id": "service-unavailable",
+      "expected_cause": "service_unavailable",
+      "predicted_cause": "service_unavailable",
+      "cause_match": true,
+      "is_noisy": false,
+      "suppressed": false,
+      "severity_source": "critical"
+    },
+    {
+      "case_id": "deployment-failed",
+      "expected_cause": "deployment_startup_failure",
+      "predicted_cause": "deployment_startup_failure",
+      "cause_match": true,
+      "is_noisy": false,
+      "suppressed": false,
+      "severity_source": "medium"
+    },
+    {
+      "case_id": "deployment-failed-prod",
+      "expected_cause": "deployment_health_check_failure",
+      "predicted_cause": "deployment_health_check_failure",
+      "cause_match": true,
+      "is_noisy": false,
+      "suppressed": false,
+      "severity_source": "high"
+    },
+    {
+      "case_id": "database-issue",
+      "expected_cause": "database_connectivity",
+      "predicted_cause": "database_connectivity",
+      "cause_match": true,
+      "is_noisy": false,
+      "suppressed": false,
+      "severity_source": "high"
+    },
+    {
+      "case_id": "queue-backlog",
+      "expected_cause": "queue_backlog",
+      "predicted_cause": "queue_backlog",
+      "cause_match": true,
+      "is_noisy": false,
+      "suppressed": false,
+      "severity_source": "medium"
+    },
+    {
+      "case_id": "network-issue",
+      "expected_cause": "network_degradation",
+      "predicted_cause": "network_degradation",
+      "cause_match": true,
+      "is_noisy": false,
+      "suppressed": false,
+      "severity_source": "high"
+    }
+  ]
+}

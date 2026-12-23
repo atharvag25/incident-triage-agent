@@ -14,3 +14,13 @@ venv/
 .env
 .env.*
 !.env.example
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Python packaging artifacts
+*.egg-info/

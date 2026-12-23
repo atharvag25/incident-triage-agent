@@ -1,0 +1,282 @@
+[
+  {
+    "case_id": "cpu-production-critical",
+    "alert": {
+      "alert_id": "29f15fec-0d98-502b-8d60-1bbf88fd6ce1",
+      "schema_version": "1.0",
+      "alert_source": "Evaluation Dataset",
+      "alert_type": "cpu_high",
+      "service_name": "payment-api",
+      "environment": "production",
+      "resource_id": null,
+      "severity": "critical",
+      "description": "CPU utilization reached 96%.",
+      "observed_at": "2026-12-23T18:30:00Z",
+      "metric": {
+        "name": "cpu_utilization",
+        "observed_value": 96,
+        "threshold": 85,
+        "unit": "percent"
+      },
+      "correlation_id": null
+    },
+    "expected_severity": "critical",
+    "expected_cause": "resource_saturation",
+    "is_noisy": false
+  },
+  {
+    "case_id": "cpu-noisy-low",
+    "alert": {
+      "alert_id": "9b2b5db5-7205-5be9-b73e-93412ba4ebe7",
+      "schema_version": "1.0",
+      "alert_source": "Evaluation Dataset",
+      "alert_type": "cpu_high",
+      "service_name": "notification-api",
+      "environment": "production",
+      "resource_id": null,
+      "severity": "low",
+      "description": "Brief CPU spike detected without service degradation.",
+      "observed_at": "2026-12-23T18:30:00Z",
+      "metric": {
+        "name": "cpu_utilization",
+        "observed_value": 87,
+        "threshold": 85,
+        "unit": "percent"
+      },
+      "correlation_id": null
+    },
+    "expected_severity": "low",
+    "expected_cause": "transient_cpu_spike",
+    "is_noisy": true
+  },
+  {
+    "case_id": "memory-high",
+    "alert": {
+      "alert_id": "8b7441b4-d2b8-5077-bbcf-84124aaf8532",
+      "schema_version": "1.0",
+      "alert_source": "Evaluation Dataset",
+      "alert_type": "memory_high",
+      "service_name": "payment-api",
+      "environment": "production",
+      "resource_id": null,
+      "severity": "high",
+      "description": "Memory utilization reached 92%.",
+      "observed_at": "2026-12-23T18:30:00Z",
+      "metric": {
+        "name": "memory_utilization",
+        "observed_value": 92,
+        "threshold": 85,
+        "unit": "percent"
+      },
+      "correlation_id": null
+    },
+    "expected_severity": "high",
+    "expected_cause": "memory_pressure",
+    "is_noisy": false
+  },
+  {
+    "case_id": "disk-high",
+    "alert": {
+      "alert_id": "370f6291-0204-5b38-8226-389cc51260e8",
+      "schema_version": "1.0",
+      "alert_source": "Evaluation Dataset",
+      "alert_type": "disk_usage_high",
+      "service_name": "reporting-api",
+      "environment": "production",
+      "resource_id": null,
+      "severity": "high",
+      "description": "Disk utilization reached 94%.",
+      "observed_at": "2026-12-23T18:30:00Z",
+      "metric": {
+        "name": "disk_utilization",
+        "observed_value": 94,
+        "threshold": 85,
+        "unit": "percent"
+      },
+      "correlation_id": null
+    },
+    "expected_severity": "high",
+    "expected_cause": "disk_capacity_pressure",
+    "is_noisy": false
+  },
+  {
+    "case_id": "latency-high",
+    "alert": {
+      "alert_id": "f8040f44-01a6-549c-a25b-3161b9904743",
+      "schema_version": "1.0",
+      "alert_source": "Evaluation Dataset",
+      "alert_type": "latency_high",
+      "service_name": "checkout-api",
+      "environment": "production",
+      "resource_id": null,
+      "severity": "high",
+      "description": "Request latency exceeded the configured threshold.",
+      "observed_at": "2026-12-23T18:30:00Z",
+      "metric": {
+        "name": "request_latency",
+        "observed_value": 1800,
+        "threshold": 1000,
+        "unit": "ms"
+      },
+      "correlation_id": null
+    },
+    "expected_severity": "high",
+    "expected_cause": "request_latency",
+    "is_noisy": false
+  },
+  {
+    "case_id": "error-rate-high",
+    "alert": {
+      "alert_id": "369202ab-cf13-5cf0-9794-40b3b10b9e26",
+      "schema_version": "1.0",
+      "alert_source": "Evaluation Dataset",
+      "alert_type": "error_rate_high",
+      "service_name": "checkout-api",
+      "environment": "production",
+      "resource_id": null,
+      "severity": "critical",
+      "description": "Application error rate increased above threshold.",
+      "observed_at": "2026-12-23T18:30:00Z",
+      "metric": {
+        "name": "error_rate",
+        "observed_value": 12,
+        "threshold": 5,
+        "unit": "percent"
+      },
+      "correlation_id": null
+    },
+    "expected_severity": "critical",
+    "expected_cause": "elevated_error_rate",
+    "is_noisy": false
+  },
+  {
+    "case_id": "service-unavailable",
+    "alert": {
+      "alert_id": "610ff684-3ec5-5833-9e18-a09534856d27",
+      "schema_version": "1.0",
+      "alert_source": "Evaluation Dataset",
+      "alert_type": "service_unavailable",
+      "service_name": "catalog-api",
+      "environment": "production",
+      "resource_id": null,
+      "severity": "critical",
+      "description": "Service health endpoint is unavailable.",
+      "observed_at": "2026-12-23T18:30:00Z",
+      "metric": null,
+      "correlation_id": null
+    },
+    "expected_severity": "critical",
+    "expected_cause": "service_unavailable",
+    "is_noisy": false
+  },
+  {
+    "case_id": "deployment-failed",
+    "alert": {
+      "alert_id": "47bfa0bb-adf7-5070-a372-69f237f61911",
+      "schema_version": "1.0",
+      "alert_source": "Evaluation Dataset",
+      "alert_type": "deployment_failed",
+      "service_name": "payment-api",
+      "environment": "staging",
+      "resource_id": null,
+      "severity": "medium",
+      "description": "Deployment failed during application startup.",
+      "observed_at": "2026-12-23T18:30:00Z",
+      "metric": null,
+      "correlation_id": null
+    },
+    "expected_severity": "medium",
+    "expected_cause": "deployment_startup_failure",
+    "is_noisy": false
+  },
+  {
+    "case_id": "deployment-failed-prod",
+    "alert": {
+      "alert_id": "f937f5e4-d7e5-5e04-bf90-72d4c208471f",
+      "schema_version": "1.0",
+      "alert_source": "Evaluation Dataset",
+      "alert_type": "deployment_failed",
+      "service_name": "checkout-api",
+      "environment": "production",
+      "resource_id": null,
+      "severity": "high",
+      "description": "New deployment failed its health check.",
+      "observed_at": "2026-12-23T18:30:00Z",
+      "metric": null,
+      "correlation_id": null
+    },
+    "expected_severity": "high",
+    "expected_cause": "deployment_health_check_failure",
+    "is_noisy": false
+  },
+  {
+    "case_id": "database-issue",
+    "alert": {
+      "alert_id": "c8880ee3-8720-5de6-92d1-cc0d5a86325b",
+      "schema_version": "1.0",
+      "alert_source": "Evaluation Dataset",
+      "alert_type": "database_issue",
+      "service_name": "payment-api",
+      "environment": "production",
+      "resource_id": null,
+      "severity": "high",
+      "description": "Database connection requests are timing out.",
+      "observed_at": "2026-12-23T18:30:00Z",
+      "metric": null,
+      "correlation_id": null
+    },
+    "expected_severity": "high",
+    "expected_cause": "database_connectivity",
+    "is_noisy": false
+  },
+  {
+    "case_id": "queue-backlog",
+    "alert": {
+      "alert_id": "09b4cc50-b1bd-5d35-a635-b7e70815f5b8",
+      "schema_version": "1.0",
+      "alert_source": "Evaluation Dataset",
+      "alert_type": "queue_backlog_high",
+      "service_name": "notification-api",
+      "environment": "production",
+      "resource_id": null,
+      "severity": "medium",
+      "description": "Message queue backlog exceeded threshold.",
+      "observed_at": "2026-12-23T18:30:00Z",
+      "metric": {
+        "name": "queue_depth",
+        "observed_value": 12000,
+        "threshold": 5000,
+        "unit": "messages"
+      },
+      "correlation_id": null
+    },
+    "expected_severity": "medium",
+    "expected_cause": "queue_backlog",
+    "is_noisy": false
+  },
+  {
+    "case_id": "network-issue",
+    "alert": {
+      "alert_id": "7efd5e3c-3535-5394-8f15-bcd0292a163a",
+      "schema_version": "1.0",
+      "alert_source": "Evaluation Dataset",
+      "alert_type": "network_issue",
+      "service_name": "gateway-api",
+      "environment": "production",
+      "resource_id": null,
+      "severity": "high",
+      "description": "Elevated network packet loss detected.",
+      "observed_at": "2026-12-23T18:30:00Z",
+      "metric": {
+        "name": "packet_loss",
+        "observed_value": 8,
+        "threshold": 2,
+        "unit": "percent"
+      },
+      "correlation_id": null
+    },
+    "expected_severity": "high",
+    "expected_cause": "network_degradation",
+    "is_noisy": false
+  }
+]
