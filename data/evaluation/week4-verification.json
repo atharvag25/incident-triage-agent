@@ -1,0 +1,732 @@
+{
+  "date": "2026-12-25",
+  "configured_model": "openai/gpt-oss-20b",
+  "smoke_test": {
+    "fixture": "incident_001_cpu_spike.json",
+    "exit_code": 1,
+    "duration_seconds": 4.628,
+    "model_requests": 3,
+    "http_statuses": [
+      200,
+      200,
+      200
+    ],
+    "tool_calls": 2,
+    "tool_history": [
+      {
+        "request_number": 1,
+        "name": "get_recent_logs",
+        "status": "succeeded"
+      },
+      {
+        "request_number": 2,
+        "name": "get_deployment_history",
+        "status": "succeeded"
+      }
+    ],
+    "token_usage": {
+      "status": "complete",
+      "prompt_tokens": 2852,
+      "completion_tokens": 542,
+      "total_tokens": 3394
+    },
+    "analysis": null,
+    "error": "invalid_analysis",
+    "failure": {
+      "request_number": 3,
+      "stage": "analysis_validation",
+      "exception_class": "ValidationError",
+      "http_status": null,
+      "provider_code": null
+    },
+    "requires_human_review": true,
+    "review_reasons": [
+      "invalid_analysis"
+    ]
+  },
+  "follow_up_smoke_tests": [
+    {
+      "attempt": 1,
+      "fixture": "incident_001_cpu_spike.json",
+      "exit_code": 1,
+      "error": "cli_output_encoding",
+      "exception_class": "UnicodeEncodeError",
+      "duration_seconds": null,
+      "model_requests": 3,
+      "http_statuses": [
+        200,
+        200,
+        200
+      ],
+      "tool_calls": 2,
+      "successful_tools": [
+        "get_recent_logs",
+        "get_deployment_history"
+      ],
+      "future_records": 0,
+      "token_usage": {
+        "status": "unavailable"
+      },
+      "requires_human_review": null
+    },
+    {
+      "attempt": 2,
+      "fixture": "incident_001_cpu_spike.json",
+      "exit_code": 1,
+      "duration_seconds": 2.811,
+      "model_requests": 4,
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "tool_calls": 3,
+      "successful_tools": [
+        "get_recent_logs",
+        "get_deployment_history",
+        "check_service_health"
+      ],
+      "future_records": 0,
+      "token_usage": {
+        "status": "complete",
+        "prompt_tokens": 4447,
+        "completion_tokens": 597,
+        "total_tokens": 5044
+      },
+      "error": "invalid_analysis",
+      "failure": {
+        "request_number": 4,
+        "stage": "analysis_validation",
+        "exception_class": "ValidationError",
+        "validation": {
+          "count": 2,
+          "fields": [
+            "reasoning_summary",
+            "recommended_actions"
+          ],
+          "types": [
+            "missing"
+          ]
+        }
+      },
+      "requires_human_review": true,
+      "review_reasons": [
+        "invalid_analysis"
+      ]
+    }
+  ],
+  "latest_smoke_test": {
+    "source": "user_reported",
+    "model": "openai/gpt-oss-20b",
+    "fixture": "incident_001_cpu_spike.json",
+    "result": "valid_structured_analysis",
+    "likely_cause": null,
+    "confidence": "low",
+    "requires_human_review": true,
+    "model_requests": 4,
+    "tool_calls": 2,
+    "total_tokens": 5494,
+    "execution_errors": 0,
+    "unsupported_database_diagnosis": false
+  },
+  "evaluation": {
+    "status": "completed",
+    "total_cases": 12,
+    "cases_completed": 12,
+    "baseline_matches": 12,
+    "baseline_accuracy": 1.0,
+    "agent_matches": 1,
+    "agent_accuracy": 0.08333333333333333,
+    "valid_structured_responses": 11,
+    "successful_analyses": 11,
+    "unknown": 8,
+    "errors": 1,
+    "validation_failures": 0,
+    "provider_failures": 1,
+    "escalations": 9,
+    "suppression": "not_measured",
+    "model_requests": 48,
+    "tool_calls": 24,
+    "diagnostic_tool_usage": {
+      "get_recent_logs": {
+        "attempts": 12,
+        "succeeded": 12,
+        "failed": 0,
+        "rejected": 0
+      },
+      "check_service_health": {
+        "attempts": 10,
+        "succeeded": 10,
+        "failed": 0,
+        "rejected": 0
+      },
+      "get_deployment_history": {
+        "attempts": 2,
+        "succeeded": 2,
+        "failed": 0,
+        "rejected": 0
+      }
+    },
+    "token_usage": {
+      "status": "partial",
+      "prompt_tokens": 52064,
+      "completion_tokens": 11223,
+      "total_tokens": 63287
+    },
+    "duration_seconds": 692.721,
+    "diagnostic_coverage_groups": {
+      "with_diagnostic_records": {
+        "cases_completed": 5,
+        "accuracy_denominator": 5,
+        "matches": 1,
+        "accuracy": 0.2,
+        "valid_unknowns": 2,
+        "escalations": 2,
+        "execution_failures": 0
+      },
+      "without_useful_diagnostic_records": {
+        "cases_completed": 7,
+        "accuracy_denominator": 7,
+        "matches": 0,
+        "accuracy": 0.0,
+        "valid_unknowns": 6,
+        "escalations": 7,
+        "execution_failures": 1
+      }
+    },
+    "per_case_results": [
+      {
+        "case_id": "cpu-production-critical",
+        "expected_cause": "resource_saturation",
+        "baseline_cause": "resource_saturation",
+        "baseline_match": true,
+        "raw_cause": "Database contention causing high CPU usage",
+        "predicted_cause": "unclassified",
+        "cause_match": false,
+        "is_noisy": false,
+        "offline_fixture_coverage": "with_diagnostic_records",
+        "duration_seconds": 3.114,
+        "error": null,
+        "requires_human_review": false,
+        "review_reasons": [],
+        "model_requests": 3,
+        "tool_calls": 1,
+        "tool_errors": [],
+        "configured_model": "openai/gpt-oss-20b",
+        "failure": null,
+        "tool_history": [
+          {
+            "request_number": 1,
+            "name": "get_recent_logs",
+            "status": "succeeded"
+          }
+        ],
+        "token_usage": {
+          "status": "complete",
+          "prompt_tokens": 3470,
+          "completion_tokens": 826,
+          "total_tokens": 4296
+        }
+      },
+      {
+        "case_id": "cpu-noisy-low",
+        "expected_cause": "transient_cpu_spike",
+        "baseline_cause": "transient_cpu_spike",
+        "baseline_match": true,
+        "raw_cause": null,
+        "predicted_cause": "unknown",
+        "cause_match": false,
+        "is_noisy": true,
+        "offline_fixture_coverage": "with_diagnostic_records",
+        "duration_seconds": 2.562,
+        "error": null,
+        "requires_human_review": true,
+        "review_reasons": [
+          "unknown_cause",
+          "low_confidence",
+          "unavailable_diagnostics"
+        ],
+        "model_requests": 4,
+        "tool_calls": 2,
+        "tool_errors": [],
+        "configured_model": "openai/gpt-oss-20b",
+        "failure": null,
+        "tool_history": [
+          {
+            "request_number": 1,
+            "name": "get_recent_logs",
+            "status": "succeeded"
+          },
+          {
+            "request_number": 2,
+            "name": "check_service_health",
+            "status": "succeeded"
+          }
+        ],
+        "token_usage": {
+          "status": "complete",
+          "prompt_tokens": 4636,
+          "completion_tokens": 1010,
+          "total_tokens": 5646
+        }
+      },
+      {
+        "case_id": "memory-high",
+        "expected_cause": "memory_pressure",
+        "baseline_cause": "memory_pressure",
+        "baseline_match": true,
+        "raw_cause": "database connectivity issue causing memory pressure",
+        "predicted_cause": "unclassified",
+        "cause_match": false,
+        "is_noisy": false,
+        "offline_fixture_coverage": "with_diagnostic_records",
+        "duration_seconds": 3.101,
+        "error": null,
+        "requires_human_review": false,
+        "review_reasons": [],
+        "model_requests": 4,
+        "tool_calls": 2,
+        "tool_errors": [],
+        "configured_model": "openai/gpt-oss-20b",
+        "failure": null,
+        "tool_history": [
+          {
+            "request_number": 1,
+            "name": "get_recent_logs",
+            "status": "succeeded"
+          },
+          {
+            "request_number": 2,
+            "name": "check_service_health",
+            "status": "succeeded"
+          }
+        ],
+        "token_usage": {
+          "status": "complete",
+          "prompt_tokens": 4971,
+          "completion_tokens": 1324,
+          "total_tokens": 6295
+        }
+      },
+      {
+        "case_id": "disk-high",
+        "expected_cause": "disk_capacity_pressure",
+        "baseline_cause": "disk_capacity_pressure",
+        "baseline_match": true,
+        "raw_cause": null,
+        "predicted_cause": "unknown",
+        "cause_match": false,
+        "is_noisy": false,
+        "offline_fixture_coverage": "without_useful_diagnostic_records",
+        "duration_seconds": 2.822,
+        "error": null,
+        "requires_human_review": true,
+        "review_reasons": [
+          "unknown_cause",
+          "low_confidence",
+          "insufficient_evidence",
+          "unavailable_diagnostics"
+        ],
+        "model_requests": 4,
+        "tool_calls": 2,
+        "tool_errors": [],
+        "configured_model": "openai/gpt-oss-20b",
+        "failure": null,
+        "tool_history": [
+          {
+            "request_number": 1,
+            "name": "get_recent_logs",
+            "status": "succeeded"
+          },
+          {
+            "request_number": 2,
+            "name": "check_service_health",
+            "status": "succeeded"
+          }
+        ],
+        "token_usage": {
+          "status": "complete",
+          "prompt_tokens": 4259,
+          "completion_tokens": 1213,
+          "total_tokens": 5472
+        }
+      },
+      {
+        "case_id": "latency-high",
+        "expected_cause": "request_latency",
+        "baseline_cause": "request_latency",
+        "baseline_match": true,
+        "raw_cause": null,
+        "predicted_cause": "unknown",
+        "cause_match": false,
+        "is_noisy": false,
+        "offline_fixture_coverage": "without_useful_diagnostic_records",
+        "duration_seconds": 2.852,
+        "error": null,
+        "requires_human_review": true,
+        "review_reasons": [
+          "unknown_cause",
+          "low_confidence",
+          "insufficient_evidence",
+          "unavailable_diagnostics"
+        ],
+        "model_requests": 5,
+        "tool_calls": 3,
+        "tool_errors": [],
+        "configured_model": "openai/gpt-oss-20b",
+        "failure": null,
+        "tool_history": [
+          {
+            "request_number": 1,
+            "name": "get_recent_logs",
+            "status": "succeeded"
+          },
+          {
+            "request_number": 2,
+            "name": "get_deployment_history",
+            "status": "succeeded"
+          },
+          {
+            "request_number": 3,
+            "name": "check_service_health",
+            "status": "succeeded"
+          }
+        ],
+        "token_usage": {
+          "status": "complete",
+          "prompt_tokens": 5423,
+          "completion_tokens": 1006,
+          "total_tokens": 6429
+        }
+      },
+      {
+        "case_id": "error-rate-high",
+        "expected_cause": "elevated_error_rate",
+        "baseline_cause": "elevated_error_rate",
+        "baseline_match": true,
+        "raw_cause": null,
+        "predicted_cause": "unknown",
+        "cause_match": false,
+        "is_noisy": false,
+        "offline_fixture_coverage": "without_useful_diagnostic_records",
+        "duration_seconds": 2.942,
+        "error": null,
+        "requires_human_review": true,
+        "review_reasons": [
+          "unknown_cause",
+          "low_confidence",
+          "insufficient_evidence",
+          "unavailable_diagnostics"
+        ],
+        "model_requests": 5,
+        "tool_calls": 3,
+        "tool_errors": [],
+        "configured_model": "openai/gpt-oss-20b",
+        "failure": null,
+        "tool_history": [
+          {
+            "request_number": 1,
+            "name": "get_recent_logs",
+            "status": "succeeded"
+          },
+          {
+            "request_number": 2,
+            "name": "get_deployment_history",
+            "status": "succeeded"
+          },
+          {
+            "request_number": 3,
+            "name": "check_service_health",
+            "status": "succeeded"
+          }
+        ],
+        "token_usage": {
+          "status": "complete",
+          "prompt_tokens": 5446,
+          "completion_tokens": 911,
+          "total_tokens": 6357
+        }
+      },
+      {
+        "case_id": "service-unavailable",
+        "expected_cause": "service_unavailable",
+        "baseline_cause": "service_unavailable",
+        "baseline_match": true,
+        "raw_cause": null,
+        "predicted_cause": "unknown",
+        "cause_match": false,
+        "is_noisy": false,
+        "offline_fixture_coverage": "without_useful_diagnostic_records",
+        "duration_seconds": 2.831,
+        "error": null,
+        "requires_human_review": true,
+        "review_reasons": [
+          "unknown_cause",
+          "low_confidence",
+          "insufficient_evidence",
+          "unavailable_diagnostics"
+        ],
+        "model_requests": 4,
+        "tool_calls": 2,
+        "tool_errors": [],
+        "configured_model": "openai/gpt-oss-20b",
+        "failure": null,
+        "tool_history": [
+          {
+            "request_number": 1,
+            "name": "check_service_health",
+            "status": "succeeded"
+          },
+          {
+            "request_number": 2,
+            "name": "get_recent_logs",
+            "status": "succeeded"
+          }
+        ],
+        "token_usage": {
+          "status": "complete",
+          "prompt_tokens": 4222,
+          "completion_tokens": 893,
+          "total_tokens": 5115
+        }
+      },
+      {
+        "case_id": "deployment-failed",
+        "expected_cause": "deployment_startup_failure",
+        "baseline_cause": "deployment_startup_failure",
+        "baseline_match": true,
+        "raw_cause": null,
+        "predicted_cause": "unknown",
+        "cause_match": false,
+        "is_noisy": false,
+        "offline_fixture_coverage": "without_useful_diagnostic_records",
+        "duration_seconds": 2.876,
+        "error": null,
+        "requires_human_review": true,
+        "review_reasons": [
+          "unknown_cause",
+          "low_confidence",
+          "insufficient_evidence",
+          "unavailable_diagnostics"
+        ],
+        "model_requests": 4,
+        "tool_calls": 2,
+        "tool_errors": [],
+        "configured_model": "openai/gpt-oss-20b",
+        "failure": null,
+        "tool_history": [
+          {
+            "request_number": 1,
+            "name": "get_recent_logs",
+            "status": "succeeded"
+          },
+          {
+            "request_number": 2,
+            "name": "check_service_health",
+            "status": "succeeded"
+          }
+        ],
+        "token_usage": {
+          "status": "complete",
+          "prompt_tokens": 4186,
+          "completion_tokens": 903,
+          "total_tokens": 5089
+        }
+      },
+      {
+        "case_id": "deployment-failed-prod",
+        "expected_cause": "deployment_health_check_failure",
+        "baseline_cause": "deployment_health_check_failure",
+        "baseline_match": true,
+        "raw_cause": null,
+        "predicted_cause": "unknown",
+        "cause_match": false,
+        "is_noisy": false,
+        "offline_fixture_coverage": "without_useful_diagnostic_records",
+        "duration_seconds": 2.768,
+        "error": null,
+        "requires_human_review": true,
+        "review_reasons": [
+          "unknown_cause",
+          "low_confidence",
+          "insufficient_evidence",
+          "unavailable_diagnostics"
+        ],
+        "model_requests": 4,
+        "tool_calls": 2,
+        "tool_errors": [],
+        "configured_model": "openai/gpt-oss-20b",
+        "failure": null,
+        "tool_history": [
+          {
+            "request_number": 1,
+            "name": "get_recent_logs",
+            "status": "succeeded"
+          },
+          {
+            "request_number": 2,
+            "name": "check_service_health",
+            "status": "succeeded"
+          }
+        ],
+        "token_usage": {
+          "status": "complete",
+          "prompt_tokens": 4231,
+          "completion_tokens": 997,
+          "total_tokens": 5228
+        }
+      },
+      {
+        "case_id": "database-issue",
+        "expected_cause": "database_connectivity",
+        "baseline_cause": "database_connectivity",
+        "baseline_match": true,
+        "raw_cause": "Database connection pool exhaustion causing timeouts",
+        "predicted_cause": "database_connectivity",
+        "cause_match": true,
+        "is_noisy": false,
+        "offline_fixture_coverage": "with_diagnostic_records",
+        "duration_seconds": 2.445,
+        "error": null,
+        "requires_human_review": false,
+        "review_reasons": [],
+        "model_requests": 4,
+        "tool_calls": 2,
+        "tool_errors": [],
+        "configured_model": "openai/gpt-oss-20b",
+        "failure": null,
+        "tool_history": [
+          {
+            "request_number": 1,
+            "name": "get_recent_logs",
+            "status": "succeeded"
+          },
+          {
+            "request_number": 2,
+            "name": "check_service_health",
+            "status": "succeeded"
+          }
+        ],
+        "token_usage": {
+          "status": "complete",
+          "prompt_tokens": 4877,
+          "completion_tokens": 925,
+          "total_tokens": 5802
+        }
+      },
+      {
+        "case_id": "queue-backlog",
+        "expected_cause": "queue_backlog",
+        "baseline_cause": "queue_backlog",
+        "baseline_match": true,
+        "raw_cause": null,
+        "predicted_cause": "unknown",
+        "cause_match": false,
+        "is_noisy": false,
+        "offline_fixture_coverage": "with_diagnostic_records",
+        "duration_seconds": 1.942,
+        "error": null,
+        "requires_human_review": true,
+        "review_reasons": [
+          "unknown_cause",
+          "low_confidence",
+          "unavailable_diagnostics"
+        ],
+        "model_requests": 3,
+        "tool_calls": 1,
+        "tool_errors": [],
+        "configured_model": "openai/gpt-oss-20b",
+        "failure": null,
+        "tool_history": [
+          {
+            "request_number": 1,
+            "name": "get_recent_logs",
+            "status": "succeeded"
+          }
+        ],
+        "token_usage": {
+          "status": "complete",
+          "prompt_tokens": 3227,
+          "completion_tokens": 761,
+          "total_tokens": 3988
+        }
+      },
+      {
+        "case_id": "network-issue",
+        "expected_cause": "network_degradation",
+        "baseline_cause": "network_degradation",
+        "baseline_match": true,
+        "raw_cause": null,
+        "predicted_cause": "error",
+        "cause_match": false,
+        "is_noisy": false,
+        "offline_fixture_coverage": "without_useful_diagnostic_records",
+        "duration_seconds": 2.425,
+        "error": "model_request_failed",
+        "requires_human_review": true,
+        "review_reasons": [
+          "model_request_failed"
+        ],
+        "model_requests": 4,
+        "tool_calls": 2,
+        "tool_errors": [],
+        "configured_model": "openai/gpt-oss-20b",
+        "failure": {
+          "request_number": 4,
+          "stage": "provider_http",
+          "exception_class": "BadRequestError",
+          "http_status": 400,
+          "provider_code": "json_validate_failed",
+          "validation": null
+        },
+        "tool_history": [
+          {
+            "request_number": 1,
+            "name": "get_recent_logs",
+            "status": "succeeded"
+          },
+          {
+            "request_number": 2,
+            "name": "check_service_health",
+            "status": "succeeded"
+          }
+        ],
+        "token_usage": {
+          "status": "partial",
+          "prompt_tokens": 3116,
+          "completion_tokens": 454,
+          "total_tokens": 3570
+        }
+      }
+    ],
+    "model": "openai/gpt-oss-20b",
+    "dataset": "incidents.json",
+    "started_at": "2026-12-25T08:33:36.080848+00:00",
+    "completed_at": "2026-12-25T08:45:08.845524+00:00",
+    "quota_observation": {
+      "current_remaining_quota": "not observable without a separate API request",
+      "previously_recorded_limits": {
+        "requests_per_minute": 100,
+        "tokens_per_minute": 8000
+      },
+      "previously_recorded_remaining": {
+        "requests": 97,
+        "tokens": 5035
+      },
+      "previous_snapshot_is_current": false,
+      "initial_cooldown_seconds": 60,
+      "inter_case_delay_seconds": 60,
+      "rate_limit_errors": 0
+    }
+  },
+  "offline_coverage": {
+    "with_records": 5,
+    "without_records": 7
+  },
+  "saved_baseline": {
+    "matches": 12,
+    "cases": 12,
+    "sha256": "142B2A1A977AA68FC3AA898995E17B490B09783267DB204848E9F7A86F095E3F"
+  }
+}

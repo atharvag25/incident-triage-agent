@@ -138,3 +138,13 @@ def test_check_service_health_wraps_source_failure(monkeypatch):
 
     assert exc_info.value.tool_name == "check_service_health"
     assert isinstance(exc_info.value.__cause__, TypeError)
+
+def test_get_recent_logs_filters_by_environment():
+    logs = get_recent_logs(
+        LogQuery(
+            service_name="payment-api",
+            environment=Environment.STAGING,
+        )
+    )
+
+    assert logs == []

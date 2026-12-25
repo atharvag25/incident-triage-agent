@@ -24,6 +24,7 @@ class LogEntry(BaseModel):
     timestamp: datetime
     level: Literal["debug", "info", "warning", "error", "critical"]
     service_name: str
+    environment: Environment
     message: str
     correlation_id: str | None = None
 

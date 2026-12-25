@@ -19,8 +19,14 @@ venv/
 *.tfstate
 *.tfstate.*
 *.tfplan
+*.db
+*.sqlite
+*.sqlite3
 crash.log
 crash.*.log
 
 # Python packaging artifacts
 *.egg-info/
+
+# Private planning documents
+/project-context/

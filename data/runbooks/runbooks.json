@@ -1,0 +1,47 @@
+[
+  {
+    "source_id": "runbook-cpu-high-v1",
+    "title": "Investigating high CPU utilization",
+    "content": "For a CPU threshold alert, compare CPU utilization with request volume and background workload over the same time window. Check per-process metrics and contemporaneous application logs. Treat correlated database or deployment signals as hypotheses unless the records establish a causal link. Prefer investigation and capacity review before proposing a change.",
+    "recommendations": [
+      "Compare CPU utilization with request volume and background workload.",
+      "Inspect per-process metrics and contemporaneous application logs."
+    ]
+  },
+  {
+    "source_id": "runbook-memory-pressure-v1",
+    "title": "Investigating memory pressure",
+    "content": "For a memory threshold alert, inspect working-set and memory-growth trends, process-level usage, and contemporaneous out-of-memory or allocation errors. Compare the alert interval with service load. Do not infer a database cause from shared service health alone; require incident-specific evidence.",
+    "recommendations": [
+      "Inspect working-set and memory-growth trends.",
+      "Check contemporaneous out-of-memory or allocation errors."
+    ]
+  },
+  {
+    "source_id": "runbook-database-connectivity-v1",
+    "title": "Investigating database connectivity",
+    "content": "For a database connectivity alert, examine connection timeout and pool-exhaustion errors, pool utilization, and database health at the alert time. Distinguish application-side pool saturation from database unavailability. Correlate timestamps, but do not claim a cause without records that support the relationship.",
+    "recommendations": [
+      "Examine connection timeout and pool-exhaustion errors.",
+      "Review database health at the alert time."
+    ]
+  },
+  {
+    "source_id": "runbook-deployment-failure-v1",
+    "title": "Investigating failed deployments",
+    "content": "For a deployment failure, inspect the failed release events, startup logs, and readiness or health-check results available at the incident time. Compare with a previous successful release without treating success alone as proof. Keep rollback or configuration changes advisory and require human approval.",
+    "recommendations": [
+      "Inspect failed release events and startup logs.",
+      "Review readiness or health-check results at the incident time."
+    ]
+  },
+  {
+    "source_id": "runbook-queue-backlog-v1",
+    "title": "Investigating queue backlog",
+    "content": "For a queue backlog alert, inspect queue depth and message age, consumer throughput, and contemporaneous consumer errors. Determine whether production is behind before recommending scaling or replay. State-changing queue operations require human approval.",
+    "recommendations": [
+      "Inspect queue depth and message age.",
+      "Check consumer throughput and contemporaneous errors."
+    ]
+  }
+]
